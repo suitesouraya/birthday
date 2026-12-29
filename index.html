@@ -20,10 +20,10 @@ input{font:16px Georgia,serif;width:100%;box-sizing:border-box;padding:13px;marg
 <form id="c"><p>Add your email to complete purchase</p><input type="email" id="em" required placeholder="your@email.com"><button type="submit">Confirm</button></form></div>
 <div id="ty"><h2>Thank you for this birthday gift!</h2><p>Souraya just got an email so you will be held accountable xxx</p></div>
 <script>
-const FORM="https://formsubmit.co/ajax/sourayachlb@gmail.com";
+const FORM="https://api.web3forms.com/submit",KEY="7276d156-0096-4f8a-88a8-fadffde89d50";
 const $=i=>document.getElementById(i),B=document.querySelectorAll(".item button");
 B.forEach(b=>b.onclick=()=>{b.textContent=b.classList.toggle("on")?"In your cart":"Add to cart";const k=document.querySelectorAll(".item button.on").length;$("n").textContent=k;$("c").style.display=k?"block":"none"});
 $("c").onsubmit=async e=>{e.preventDefault();const g=[...document.querySelectorAll(".item button.on")].map(b=>"- "+b.parentNode.querySelector("h3").textContent).join("\n"),em=$("em").value,btn=$("c").querySelector("button");btn.disabled=true;btn.textContent="Sending…";
-try{const r=await fetch(FORM,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Birthday gift from "+em,_template:"box",_captcha:"false",email:em,gifts:g})});if(!r.ok)throw 0}catch(x){btn.disabled=false;btn.textContent="Confirm";alert("Sorry, please try again");return}
+try{const r=await fetch(FORM,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:KEY,subject:"Birthday gift from "+em,from_name:"Things Money Can’t Buy Mall",email:em,message:"Gifts bought:\n"+g})});const j=await r.json();if(!j.success)throw 0}catch(x){btn.disabled=false;btn.textContent="Confirm";alert("Sorry, please try again");return}
 $("shopwrap").style.display="none";$("ty").style.display="block";scrollTo(0,0)};
 </script></body></html>
